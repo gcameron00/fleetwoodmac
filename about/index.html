@@ -1,15 +1,80 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>About</title>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/styles.css">
+    <title>About — Fleetwood Mac: Timeline &amp; Lineups</title>
+    <meta name="description" content="About this site: an animated, scroll-driven timeline of Fleetwood Mac's lineup changes from 1967 to today." />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
   </head>
-  <body>
-    <h1>About</h1>
-    <p><a href="/">Back home</a></p>
+  <body class="page page--text">
+    <header class="site-header">
+      <a class="site-header__title" href="/">Fleetwood Mac <span>· timeline &amp; lineups</span></a>
+      <nav class="site-header__nav">
+        <a href="/">Timeline</a>
+        <a href="/about/" aria-current="page">About</a>
+      </nav>
+    </header>
+
+    <main class="prose">
+      <h1>About this site</h1>
+
+      <p>
+        <strong>Fleetwood Mac: Timeline &amp; Lineups</strong> is a single-page,
+        animated history of one of rock's most reshuffled bands. Instead of a
+        long article, you scroll. The years tick forward, members slide on and
+        off stage as they join and leave, and album covers drift past as
+        they're released.
+      </p>
+
+      <h2>Why this exists</h2>
+      <p>
+        Fleetwood Mac's lineup has changed at least a dozen times across nearly
+        sixty years. Wikipedia tells you that, but in the form of a table.
+        Tables are precise and forgettable. A timeline you can <em>feel</em>
+        — where Peter Green vanishes mid-1970, where Lindsey and Stevie sweep
+        in at the start of 1975, where Christine McVie returns in 2014 after
+        sixteen years away — sticks.
+      </p>
+
+      <h2>How it's built</h2>
+      <p>
+        Plain HTML, CSS, and JavaScript. No framework, no build step. The
+        page is intentionally tall so the browser's native scroll works
+        (mouse wheel, trackpad, touch, keyboard, screen readers). The visible
+        UI is pinned with <code>position: fixed</code>, and a small JS engine
+        maps scroll position to a fractional year between 1967 and today.
+        That year drives all the animation.
+      </p>
+      <p>
+        Hosted on <a href="https://pages.cloudflare.com/">Cloudflare Pages</a>.
+        Source on <a href="https://github.com/gcameron00/fleetwoodmac">GitHub</a>.
+      </p>
+
+      <h2>Sources &amp; accuracy</h2>
+      <p>
+        Lineup tenures are compiled from publicly available sources. Some join
+        and leave dates are slightly fuzzy (Bob Brunning vs. John McVie in
+        1967; Christine McVie's transition from session player to full member;
+        the long Bob Welch tail). Where reality is messier than a single year,
+        the data file uses the most commonly cited year.
+      </p>
+
+      <h2>Not affiliated</h2>
+      <p>
+        This is a fan project. It is not affiliated with or endorsed by
+        Fleetwood Mac, any current or former member, or any record label.
+        The band name, member names, and album titles are property of their
+        respective owners.
+      </p>
+
+      <p class="prose__back"><a href="/">← Back to the timeline</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p>Made with care. Source on <a href="https://github.com/gcameron00/fleetwoodmac">GitHub</a>.</p>
+    </footer>
   </body>
 </html>
