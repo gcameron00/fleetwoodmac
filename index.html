@@ -1,17 +1,66 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Home</title>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/styles.css">
-    <script defer src="/assets/js/main.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#14110d" />
+    <title>Fleetwood Mac — Timeline &amp; Lineups</title>
+    <meta name="description" content="An animated, scroll-driven timeline of Fleetwood Mac's lineup changes from 1967 to today. Members slide on and off stage as you scroll through the years; albums drift past as they're released." />
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="stylesheet" href="/assets/css/timeline.css" />
+
+    <meta property="og:title" content="Fleetwood Mac — Timeline & Lineups" />
+    <meta property="og:description" content="An animated, scroll-driven timeline of Fleetwood Mac's lineup changes from 1967 to today." />
+    <meta property="og:type" content="website" />
   </head>
-  <body>
-    <h1>It works 🎉</h1>
-    <p>This site is deployed using Cloudflare Pages.</p>
-    <p><a href="/about/">About</a></p>
+  <body class="page--timeline">
+
+    <main class="stage" aria-label="Fleetwood Mac timeline">
+
+      <!-- Era backgrounds (cross-faded) -->
+      <div class="era-layer" aria-hidden="true"></div>
+
+      <!-- Top bar -->
+      <header class="timeline-header">
+        <a class="timeline-header__title" href="/">
+          Fleetwood Mac <span>· timeline &amp; lineups</span>
+        </a>
+        <div class="era-label" aria-hidden="true">Blues era</div>
+        <nav class="timeline-header__nav">
+          <a href="/about/">About</a>
+          <a href="https://github.com/gcameron00/fleetwoodmac" rel="noopener">GitHub</a>
+        </nav>
+      </header>
+
+      <!-- Center stage: year display + drifting albums -->
+      <section class="stage__main" aria-hidden="true">
+        <div class="album-layer"></div>
+        <div class="year-display" data-year="1967">1967</div>
+        <div class="lineup" role="list" aria-label="Current lineup"></div>
+      </section>
+
+      <!-- Bottom bar: progress timeline + helper text -->
+      <footer class="timeline-footer">
+        <span>1967</span>
+        <div class="progress" role="progressbar" aria-label="Timeline progress" aria-valuemin="1967" aria-valuemax="2024">
+          <div class="progress__fill"></div>
+          <div class="progress__cursor"></div>
+        </div>
+        <span>Today</span>
+      </footer>
+
+      <div class="scroll-hint" aria-hidden="true">Scroll to advance time ↓</div>
+
+      <!-- Screen-reader live region announces lineup changes / album releases -->
+      <div class="sr-live" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <script type="module" src="/assets/js/timeline.js"></script>
   </body>
 </html>

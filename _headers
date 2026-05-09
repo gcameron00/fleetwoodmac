@@ -1,0 +1,19 @@
+# Cloudflare Pages headers — see https://developers.cloudflare.com/pages/configuration/headers/
+
+# Long-cache hashed/static assets. We don't fingerprint filenames yet; if the
+# file changes, redeploy will purge the edge cache.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# HTML: short cache so deploys propagate quickly.
+/*.html
+  Cache-Control: public, max-age=300
+
+/
+  Cache-Control: public, max-age=300
+
+# Security headers, sensible defaults.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
